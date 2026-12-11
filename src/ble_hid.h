@@ -9,6 +9,7 @@ public:
     bool isConnected() const;
     bool isPairingMode() const;
     void clearBonds();
+    void setBatteryLevel(uint8_t pct);
 
     // State accumulation for the current frame (from active Momentary/Toggle/Pulse/Turbo inputs)
     void resetFrame();

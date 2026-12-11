@@ -49,7 +49,10 @@ input[type=color]{height:38px;width:54px;border:none;background:none;padding:0;c
 <div class="toast" id="toast">Saved!</div>
 <div class="top">
   <h1>PicoSwitch <span style="font-size:.75rem;color:var(--muted);font-weight:400">Adaptive Hub</span></h1>
-  <span class="badge" id="bleBadge">BLE: Waiting</span>
+  <div style="display:flex;gap:6px;align-items:center">
+    <span class="badge" id="batBadge">Bat: --</span>
+    <span class="badge" id="bleBadge">BLE: Waiting</span>
+  </div>
 </div>
 
 <div class="card">
@@ -333,6 +336,16 @@ setInterval(async()=>{
     const b=document.getElementById('bleBadge');
     b.textContent=st.ble?'BLE: Connected':'BLE: Advertising';
     b.className='badge'+(st.ble?' on':'');
+    const bat=document.getElementById('batBadge');
+    if(st.batPct>=0){
+      bat.textContent=`Bat: ${st.batPct}% (${st.batV.toFixed(2)}V)`;
+      bat.className='badge'+(st.batPct<20?'':' on');
+      if(st.batPct<20){bat.style.color='#ff5252';bat.style.borderColor='#ff5252';}
+      else{bat.style.color='';bat.style.borderColor='';}
+    }else{
+      bat.textContent='Bat: USB';
+      bat.className='badge';
+    }
     for(let i=0;i<6;i++){
       document.getElementById('lv'+i).className='pill'+((st.mask&(1<<i))?' active':'');
     }

@@ -22,7 +22,8 @@ The **Setup / Power** button (`GPIO 33`) controls profiles, Wi-Fi configuration,
 - **Slow Pulsing Profile Color**: Waiting to auto-connect to your last paired device.
 - **Steady Dim Profile Color**: Connected via Bluetooth LE.
 - **Bright Flash (Profile Color)**: A paddle or external switch is currently active.
-- **Periodic White Flash** *(120ms every 2.5s)*: **Wi-Fi Config Portal** is active (layered on top of your current profile/mode LED so you can still see which profile you are in).
+- **Periodic White Flash** *(120ms every 2.5s)*: **Wi-Fi Config Portal** is active (auto-closes after 5 minutes with no connected clients).
+- **Periodic Red Blink** *(220ms every 2s)*: **Low Battery** (< 20% LiPo charge).
 
 ---
 
@@ -54,7 +55,7 @@ You can customize any input on any profile in the Wi-Fi portal. Out of the box:
      - *Turbo (Rapid-Fire)*: Repeatedly taps while held
      - *Macro (Sequence)*: Runs up to 8 sequential steps (Key Tap, Gamepad Tap, Mouse Click, Delay)
    - **Action Type & Target**: Gamepad button/D-Pad/Stick, Keyboard key + modifiers, Mouse button/move/scroll, or Media control.
-7. Tap **Save & Apply** to store settings to flash (`LittleFS`), then **Done (Exit Wi-Fi)** to turn off the Wi-Fi AP.
+7. Tap **Save & Apply** to store settings to flash (`LittleFS`), then **Done (Exit Wi-Fi)** to turn off the Wi-Fi AP (or it will automatically turn off after **5 minutes** if no device is connected).
 
 ---
 

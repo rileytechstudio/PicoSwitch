@@ -27,6 +27,31 @@ static bool     sSetupWaitRelease = false;
 static uint8_t  sSetupStage       = 0; // 0=idle, 1=portal-ready (>=1.5s), 2=sleep-ready (>=4.5s)
 
 static uint32_t sProfileFlashUntil = 0;
+static float    sBatVolts          = 0.0f;
+static int8_t   sBatPct            = -1;
+static uint32_t sLastBatReadMs     = 0;
+
+static void updateBattery() {
+    uint32_t now = millis();
+    if (sLastBatReadMs != 0 && (now - sLastBatReadMs) < 3000) return;
+    sLastBatReadMs = now;
+
+    uint32_t mvSum = 0;
+    for (uint8_t i = 0; i < 8; i++) {
+        mvSum += analogReadMilliVolts(PIN_BAT_VOLT);
+    }
+    float v = (mvSum / 8.0f) * 1.362f / 1000.0f;
+    sBatVolts = v;
+
+    if (v < 2.80f) {
+        sBatPct = -1; // No LiPo connected
+    } else {
+        float pct = (v - 3.30f) / (4.20f - 3.30f) * 100.0f;
+        sBatPct = (int8_t)constrain((int)lroundf(pct), 0, 100);
+        gBleHid.setBatteryLevel((uint8_t)sBatPct);
+    }
+    gPortal.setBattery(sBatVolts, sBatPct);
+}
 
 static void enterDeepSleep() {
     Serial.println("[Power] Entering deep sleep. Press Setup button to wake.");
@@ -73,6 +98,12 @@ static void updateLed(bool anyActive) {
     if (gPortal.isRunning() && (now % 2500) < 120) {
         // Periodic white flash to indicate Wi-Fi config mode without hiding profile/mode LED
         sLed.setColor(255, 255, 255, max<uint8_t>(bri, 14));
+        return;
+    }
+
+    if (sBatPct >= 0 && sBatPct < 20 && (now % 2000) < 220) {
+        // Low battery (< 20%): blink red periodically
+        sLed.setColor(255, 0, 0, max<uint8_t>(bri, 14));
         return;
     }
 
@@ -163,6 +194,8 @@ void setup() {
     delay(50);
 
     pinMode(PIN_SETUP_BTN, INPUT_PULLUP);
+    pinMode(PIN_BAT_VOLT, INPUT);
+    pinMode(PIN_BAT_CHARGE, INPUT);
     for (uint8_t i = 0; i < NUM_INPUTS; i++) {
         pinMode(INPUT_PINS[i], INPUT_PULLUP);
     }
@@ -219,6 +252,7 @@ void loop() {
 
     handleSetupButton();
     gPortal.handleClient();
+    updateBattery();
 
     const ProfileConfig& prof = gConfig.profiles[gConfig.activeProfile];
     gBleHid.resetFrame();

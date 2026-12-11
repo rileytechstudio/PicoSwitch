@@ -26,6 +26,8 @@ All buttons and 3.5mm jacks are wired **active-LOW to GND** using internal `INPU
 | **DotStar Data** | `2` | Onboard APA102 |
 | **DotStar Clock** | `12` | Onboard APA102 |
 | **DotStar Power** | `13` | Driven HIGH when awake, LOW in deep sleep |
+| **Battery Voltage** | `35` | Input-only (`160k / 442k` divider for LiPo sense) |
+| **Battery Charge** | `34` | Input-only (`MCP73831 STAT`) |
 
 ---
 

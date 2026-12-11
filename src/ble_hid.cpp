@@ -240,6 +240,10 @@ void CompositeBleHid::clearBonds() {
     sPairingMode = true;
 }
 
+void CompositeBleHid::setBatteryLevel(uint8_t pct) {
+    if (sHid) sHid->setBatteryLevel(constrain(pct, 0, 100));
+}
+
 void CompositeBleHid::resetFrame() {
     _gpButtons     = 0;
     _gpDpadMask    = 0;

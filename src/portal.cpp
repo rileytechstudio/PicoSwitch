@@ -58,9 +58,10 @@ void CaptivePortal::start() {
     });
 
     sServer.on("/api/status", HTTP_GET, [this]() {
-        char buf[64];
-        snprintf(buf, sizeof(buf), "{\"ble\":%s,\"mask\":%u,\"prof\":%u}",
-                 _bleConnected ? "true" : "false", _liveMask, gConfig.activeProfile);
+        _lastClientMs = millis();
+        char buf[96];
+        snprintf(buf, sizeof(buf), "{\"ble\":%s,\"mask\":%u,\"prof\":%u,\"batV\":%.2f,\"batPct\":%d}",
+                 _bleConnected ? "true" : "false", _liveMask, gConfig.activeProfile, _batVolts, _batPct);
         sServer.send(200, "application/json", buf);
     });
 
@@ -91,6 +92,7 @@ void CaptivePortal::start() {
     sServer.begin();
 
     _running = true;
+    _lastClientMs = millis();
     sPendingStop = false;
     sPendingReboot = false;
     Serial.println("[Portal] Started Wi-Fi AP 'PicoSwitch-Setup' at http://192.168.4.1");
@@ -110,6 +112,14 @@ void CaptivePortal::handleClient() {
     if (!_running) return;
     sDns.processNextRequest();
     sServer.handleClient();
+
+    if (WiFi.softAPgetStationNum() > 0) {
+        _lastClientMs = millis();
+    } else if ((millis() - _lastClientMs) >= 300000UL) {
+        Serial.println("[Portal] Auto-closing Wi-Fi AP after 5 minutes with no clients");
+        stop();
+        return;
+    }
 
     if (sPendingStop && millis() >= sActionAtMs) {
         sPendingStop = false;

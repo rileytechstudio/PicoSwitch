@@ -39,3 +39,7 @@ inline const char* INPUT_NAMES[NUM_INPUTS] = {
 constexpr uint8_t PIN_DOTSTAR_DATA = 2;
 constexpr uint8_t PIN_DOTSTAR_CLK  = 12;
 constexpr uint8_t PIN_DOTSTAR_PWR  = 13;
+
+// TinyPICO Battery Monitoring (input-only pins)
+constexpr uint8_t PIN_BAT_VOLT     = 35; // 160k / 442k divider
+constexpr uint8_t PIN_BAT_CHARGE   = 34; // MCP73831 STAT
