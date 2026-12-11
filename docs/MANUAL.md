@@ -36,7 +36,7 @@ You can customize any input on any profile in the Wi-Fi portal. Out of the box:
 | **1. Yellow** | `#FFFF00` | Gamepad **A** | Gamepad **B** | D-Pad **Left** | D-Pad **Right** | D-Pad **Up** | D-Pad **Down** |
 | **2. Green** | `#00FF00` | **Space** | **Enter** | **Left Arrow** | **Right Arrow** | **Up Arrow** | **Down Arrow** |
 | **3. Cyan** | `#0078FF` | **Left Click** | **Right Click** | **Mouse Left** | **Mouse Right** | **Mouse Up** | **Mouse Down** |
-| **4. Magenta** | `#FF00FF` | **Play/Pause** | **Next Track** | **Vol Down** | **Vol Up** | **Tab** | **Space** |
+| **4. Magenta** | `#4800FF` | **Play/Pause** | **Next Track** | **Vol Down** | **Vol Up** | **Tab** | **Space** |
 
 ---
 

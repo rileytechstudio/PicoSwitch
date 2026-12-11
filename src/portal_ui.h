@@ -179,7 +179,7 @@ function render(){
 
   const tabs=document.getElementById('profileTabs');
   tabs.innerHTML='';
-  const pCols=['#FFFF00','#00FF00','#0078FF','#FF00FF'];
+  const pCols=['#FFFF00','#00FF00','#0078FF','#4800FF'];
   const pNames=['Yellow','Green','Cyan','Magenta'];
   cfg.profiles.forEach((p,idx)=>{
     const b=document.createElement('button');

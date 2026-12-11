@@ -52,9 +52,9 @@ void configLoadDefaults() {
     gConfig.profiles[2].inputs[4] = { ACT_MOUSE_MOVE, 1, 0, BEH_MOMENTARY, 0, {} }; // Jack 3: Mouse Up
     gConfig.profiles[2].inputs[5] = { ACT_MOUSE_MOVE, 3, 0, BEH_MOMENTARY, 0, {} }; // Jack 4: Mouse Down
 
-    // Profile 3: Magenta (300°, Media & Switch)
+    // Profile 3: Magenta (color-calibrated toward Blue for Red-heavy APA102)
     strlcpy(gConfig.profiles[3].name, "Magenta", 24);
-    gConfig.profiles[3].ledColor = 0xFF00FF;
+    gConfig.profiles[3].ledColor = 0x4800FF;
     gConfig.profiles[3].inputs[0] = { ACT_CONSUMER, 1, 0, BEH_PULSE,     0, {} }; // Pad 1: Play/Pause
     gConfig.profiles[3].inputs[1] = { ACT_CONSUMER, 2, 0, BEH_PULSE,     0, {} }; // Pad 2: Next
     gConfig.profiles[3].inputs[2] = { ACT_CONSUMER, 5, 0, BEH_MOMENTARY, 0, {} }; // Jack 1: Vol Down
@@ -102,7 +102,7 @@ String configToJsonString() {
     }
 
     String out;
-    doc["cfgVer"] = 6;
+    doc["cfgVer"] = 7;
     serializeJson(doc, out);
     return out;
 }
@@ -137,7 +137,7 @@ bool configFromJsonString(const String& json) {
         uint8_t p = 0;
         for (JsonObject po : profiles) {
             if (p >= NUM_PROFILES) break;
-            if (ver >= 6) {
+            if (ver >= 7) {
                 if (po["name"].is<const char*>()) {
                     strlcpy(gConfig.profiles[p].name, po["name"].as<const char*>(), sizeof(gConfig.profiles[p].name));
                 }
