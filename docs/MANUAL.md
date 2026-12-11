@@ -6,7 +6,7 @@ The **Setup / Power** button (`GPIO 33`) controls profiles, Wi-Fi configuration,
 
 | State | Action | Result |
 | :--- | :--- | :--- |
-| **Awake** | **Short press** (< 1.5s) | Cycle active profile (**Orange → Green → Purple → Yellow**) |
+| **Awake** | **Short press** (< 1.5s) | Cycle active profile (**Yellow → Green → Purple → Pink**) |
 | **Awake** | **Hold 1.5s** *(LED turns cyan)* | Toggle **Wi-Fi Captive Portal** (`PicoSwitch-Setup`) ON / OFF |
 | **Awake** | **Hold 4.5s** *(LED turns red)* | Enter **Deep Sleep (Power Off)** |
 | **Asleep** | **Short press** (< 1.5s) | Returns immediately to deep sleep (prevents accidental wake) |
@@ -32,10 +32,10 @@ You can customize any input on any profile in the Wi-Fi portal. Out of the box:
 
 | Profile | Color | Paddle 1 | Paddle 2 | Jack 1 | Jack 2 | Jack 3 | Jack 4 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. Orange** | `#FF6D00` | Gamepad **A** | Gamepad **B** | D-Pad **Left** | D-Pad **Right** | D-Pad **Up** | D-Pad **Down** |
-| **2. Green** | `#00E676` | **Space** | **Enter** | **Left Arrow** | **Right Arrow** | **Up Arrow** | **Down Arrow** |
-| **3. Purple** | `#AA00FF` | **Left Click** | **Right Click** | **Mouse Left** | **Mouse Right** | **Mouse Up** | **Mouse Down** |
-| **4. Yellow** | `#FFD600` | **Play/Pause** | **Next Track** | **Vol Down** | **Vol Up** | **Tab** | **Space** |
+| **1. Yellow** | `#FFE600` | Gamepad **A** | Gamepad **B** | D-Pad **Left** | D-Pad **Right** | D-Pad **Up** | D-Pad **Down** |
+| **2. Green** | `#00FF44` | **Space** | **Enter** | **Left Arrow** | **Right Arrow** | **Up Arrow** | **Down Arrow** |
+| **3. Purple** | `#9D00FF` | **Left Click** | **Right Click** | **Mouse Left** | **Mouse Right** | **Mouse Up** | **Mouse Down** |
+| **4. Pink** | `#FF0099` | **Play/Pause** | **Next Track** | **Vol Down** | **Vol Up** | **Tab** | **Space** |
 
 ---
 
@@ -45,7 +45,7 @@ You can customize any input on any profile in the Wi-Fi portal. Out of the box:
 2. On your phone, join the **`PicoSwitch-Setup`** Wi-Fi network (no password).
 3. A captive portal window should open automatically. If not, open a browser and go to **`http://192.168.4.1`**.
 4. **Live Switch Tester**: Press any paddle or external switch to see it light up in real time.
-5. **Select a Profile Tab** (**Orange**, **Green**, **Purple**, **Yellow**) and tap **Set Active** if you want to switch to it immediately.
+5. **Select a Profile Tab** (**Yellow**, **Green**, **Purple**, **Pink**) and tap **Set Active** if you want to switch to it immediately.
 6. For each of the 6 inputs (`Paddle 1`, `Paddle 2`, `Jack 1`–`Jack 4`), choose:
    - **Behavior**:
      - *Momentary (Hold)*: Active while pressed
