@@ -63,7 +63,7 @@ struct DeviceConfig {
     uint16_t      pulseMs        = 80;
     uint8_t       turboHz        = 10;
     uint8_t       mouseSpeed     = 8;
-    uint8_t       ledBrightness  = 10;
+    uint8_t       ledBrightness  = 16;
     bool          serialBridge   = false;
     bool          portalOnBoot   = false;
     ProfileConfig profiles[NUM_PROFILES];

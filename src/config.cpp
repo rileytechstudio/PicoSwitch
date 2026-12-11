@@ -12,7 +12,7 @@ void configLoadDefaults() {
     gConfig.pulseMs       = 80;
     gConfig.turboHz       = 10;
     gConfig.mouseSpeed    = 8;
-    gConfig.ledBrightness = 10;
+    gConfig.ledBrightness = 16;
     gConfig.serialBridge  = false;
     gConfig.portalOnBoot  = false;
 

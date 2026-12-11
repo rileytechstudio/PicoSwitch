@@ -61,12 +61,12 @@ static void updateLed(bool anyActive) {
     const ProfileConfig& prof = gConfig.profiles[gConfig.activeProfile];
 
     if (now < sProfileFlashUntil) {
-        sLed.setHex(prof.ledColor, max<uint8_t>(bri, 16));
+        sLed.setHex(prof.ledColor, max<uint8_t>(2, bri));
         return;
     }
 
     if (anyActive) {
-        sLed.setHex(prof.ledColor, min<uint8_t>(31, bri + 10));
+        sLed.setHex(prof.ledColor, max<uint8_t>(2, bri));
         return;
     }
 
