@@ -47,6 +47,14 @@ public:
         setColor((rgb >> 16) & 0xFF, (rgb >> 8) & 0xFF, rgb & 0xFF, brightness);
     }
 
+    // Scale RGB channels (0..100%) at a fixed APA102 global current so hue doesn't shift
+    void setHexScaled(uint32_t rgb, uint8_t pct, uint8_t brightness = 16) {
+        uint8_t r = (((rgb >> 16) & 0xFF) * pct) / 100;
+        uint8_t g = (((rgb >> 8) & 0xFF) * pct) / 100;
+        uint8_t b = ((rgb & 0xFF) * pct) / 100;
+        setColor(r, g, b, brightness);
+    }
+
     // hue: 0..359
     void setHue(uint16_t hue, uint8_t brightness = 12) {
         uint8_t region = (hue % 360) / 60;

@@ -61,12 +61,12 @@ static void updateLed(bool anyActive) {
     const ProfileConfig& prof = gConfig.profiles[gConfig.activeProfile];
 
     if (now < sProfileFlashUntil) {
-        sLed.setHex(prof.ledColor, max<uint8_t>(2, bri));
+        sLed.setHexScaled(prof.ledColor, 100, bri);
         return;
     }
 
     if (anyActive) {
-        sLed.setHex(prof.ledColor, max<uint8_t>(2, bri));
+        sLed.setHexScaled(prof.ledColor, 100, bri);
         return;
     }
 
@@ -87,13 +87,13 @@ static void updateLed(bool anyActive) {
     }
 
     if (gBleHid.isConnected()) {
-        // Steady dim profile color
-        sLed.setHex(prof.ledColor, max<uint8_t>(1, bri / 2));
+        // Steady dim profile color (25% PWM at fixed global current = visually half brightness, no hue shift)
+        sLed.setHexScaled(prof.ledColor, 25, bri);
     } else {
         // Auto-connecting to last device: slow pulsing profile color
         float phase = (sinf(now * 0.003f) + 1.0f) * 0.5f;
-        uint8_t b = (uint8_t)(1 + phase * max<uint8_t>(bri, 6));
-        sLed.setHex(prof.ledColor, b);
+        uint8_t pct = (uint8_t)(10 + phase * 60);
+        sLed.setHexScaled(prof.ledColor, pct, bri);
     }
 }
 
