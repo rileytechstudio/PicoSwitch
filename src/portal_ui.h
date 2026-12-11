@@ -176,8 +176,8 @@ function render(){
 
   const tabs=document.getElementById('profileTabs');
   tabs.innerHTML='';
-  const pCols=['#FFE600','#00FF44','#9D00FF','#FF0099'];
-  const pNames=['Yellow','Green','Purple','Pink'];
+  const pCols=['#FFFF00','#00FF00','#00FFFF','#FF00FF'];
+  const pNames=['Yellow','Green','Cyan','Magenta'];
   cfg.profiles.forEach((p,idx)=>{
     const b=document.createElement('button');
     b.className='tab'+(idx===selProf?' sel':'');

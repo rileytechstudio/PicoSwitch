@@ -22,9 +22,9 @@ void configLoadDefaults() {
         }
     }
 
-    // Profile 0: Yellow (XAC-style Gamepad)
+    // Profile 0: Yellow (60°, XAC-style Gamepad)
     strlcpy(gConfig.profiles[0].name, "Yellow", 24);
-    gConfig.profiles[0].ledColor = 0xFFE600;
+    gConfig.profiles[0].ledColor = 0xFFFF00;
     gConfig.profiles[0].inputs[0] = { ACT_GAMEPAD_BTN,  0, 0, BEH_MOMENTARY, 0, {} }; // Pad 1: A
     gConfig.profiles[0].inputs[1] = { ACT_GAMEPAD_BTN,  1, 0, BEH_MOMENTARY, 0, {} }; // Pad 2: B
     gConfig.profiles[0].inputs[2] = { ACT_GAMEPAD_DPAD, 4, 0, BEH_MOMENTARY, 0, {} }; // Jack 1: D-Left
@@ -32,9 +32,9 @@ void configLoadDefaults() {
     gConfig.profiles[0].inputs[4] = { ACT_GAMEPAD_DPAD, 1, 0, BEH_MOMENTARY, 0, {} }; // Jack 3: D-Up
     gConfig.profiles[0].inputs[5] = { ACT_GAMEPAD_DPAD, 3, 0, BEH_MOMENTARY, 0, {} }; // Jack 4: D-Down
 
-    // Profile 1: Green (Joy-to-Key)
+    // Profile 1: Green (120°, Joy-to-Key)
     strlcpy(gConfig.profiles[1].name, "Green", 24);
-    gConfig.profiles[1].ledColor = 0x00FF44;
+    gConfig.profiles[1].ledColor = 0x00FF00;
     gConfig.profiles[1].inputs[0] = { ACT_KEY, 0x2C, 0, BEH_MOMENTARY, 0, {} }; // Pad 1: Space
     gConfig.profiles[1].inputs[1] = { ACT_KEY, 0x28, 0, BEH_MOMENTARY, 0, {} }; // Pad 2: Enter
     gConfig.profiles[1].inputs[2] = { ACT_KEY, 0x50, 0, BEH_MOMENTARY, 0, {} }; // Jack 1: Left
@@ -42,9 +42,9 @@ void configLoadDefaults() {
     gConfig.profiles[1].inputs[4] = { ACT_KEY, 0x52, 0, BEH_MOMENTARY, 0, {} }; // Jack 3: Up
     gConfig.profiles[1].inputs[5] = { ACT_KEY, 0x51, 0, BEH_MOMENTARY, 0, {} }; // Jack 4: Down
 
-    // Profile 2: Purple (Mouse & Nav)
-    strlcpy(gConfig.profiles[2].name, "Purple", 24);
-    gConfig.profiles[2].ledColor = 0x9D00FF;
+    // Profile 2: Cyan (180°, Mouse & Nav)
+    strlcpy(gConfig.profiles[2].name, "Cyan", 24);
+    gConfig.profiles[2].ledColor = 0x00FFFF;
     gConfig.profiles[2].inputs[0] = { ACT_MOUSE_BTN,  1, 0, BEH_MOMENTARY, 0, {} }; // Pad 1: Left Click
     gConfig.profiles[2].inputs[1] = { ACT_MOUSE_BTN,  2, 0, BEH_MOMENTARY, 0, {} }; // Pad 2: Right Click
     gConfig.profiles[2].inputs[2] = { ACT_MOUSE_MOVE, 4, 0, BEH_MOMENTARY, 0, {} }; // Jack 1: Mouse Left
@@ -52,9 +52,9 @@ void configLoadDefaults() {
     gConfig.profiles[2].inputs[4] = { ACT_MOUSE_MOVE, 1, 0, BEH_MOMENTARY, 0, {} }; // Jack 3: Mouse Up
     gConfig.profiles[2].inputs[5] = { ACT_MOUSE_MOVE, 3, 0, BEH_MOMENTARY, 0, {} }; // Jack 4: Mouse Down
 
-    // Profile 3: Pink (Media & Switch)
-    strlcpy(gConfig.profiles[3].name, "Pink", 24);
-    gConfig.profiles[3].ledColor = 0xFF0099;
+    // Profile 3: Magenta (300°, Media & Switch)
+    strlcpy(gConfig.profiles[3].name, "Magenta", 24);
+    gConfig.profiles[3].ledColor = 0xFF00FF;
     gConfig.profiles[3].inputs[0] = { ACT_CONSUMER, 1, 0, BEH_PULSE,     0, {} }; // Pad 1: Play/Pause
     gConfig.profiles[3].inputs[1] = { ACT_CONSUMER, 2, 0, BEH_PULSE,     0, {} }; // Pad 2: Next
     gConfig.profiles[3].inputs[2] = { ACT_CONSUMER, 5, 0, BEH_MOMENTARY, 0, {} }; // Jack 1: Vol Down
@@ -102,7 +102,7 @@ String configToJsonString() {
     }
 
     String out;
-    doc["cfgVer"] = 4;
+    doc["cfgVer"] = 5;
     serializeJson(doc, out);
     return out;
 }
@@ -137,7 +137,7 @@ bool configFromJsonString(const String& json) {
         uint8_t p = 0;
         for (JsonObject po : profiles) {
             if (p >= NUM_PROFILES) break;
-            if (ver >= 4) {
+            if (ver >= 5) {
                 if (po["name"].is<const char*>()) {
                     strlcpy(gConfig.profiles[p].name, po["name"].as<const char*>(), sizeof(gConfig.profiles[p].name));
                 }

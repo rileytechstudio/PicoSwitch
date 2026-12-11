@@ -53,7 +53,7 @@ static void updateLed(bool anyActive) {
             return;
         }
         if (sSetupStage == 1) {
-            sLed.setColor(0, 230, 255, max<uint8_t>(bri, 12)); // Cyan = release to Toggle Portal
+            sLed.setColor(255, 255, 255, max<uint8_t>(bri, 12)); // White = release to Toggle Portal
             return;
         }
     }
@@ -71,8 +71,8 @@ static void updateLed(bool anyActive) {
     }
 
     if (gPortal.isRunning() && (now % 2500) < 120) {
-        // Periodic cyan flash to indicate Wi-Fi config mode without hiding profile/mode LED
-        sLed.setColor(0, 220, 255, max<uint8_t>(bri, 14));
+        // Periodic white flash to indicate Wi-Fi config mode without hiding profile/mode LED
+        sLed.setColor(255, 255, 255, max<uint8_t>(bri, 14));
         return;
     }
 
